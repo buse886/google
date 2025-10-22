@@ -1,0 +1,56 @@
+<html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Google Clone</title>
+  <link rel="stylesheet" href="google.css" />
+</head>
+<body>
+
+  <img
+    src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
+    alt="Google Logo"
+    class="logo"
+  />
+
+  <form id="custom-search-form">
+    <input
+      type="text"
+      id="search-input"
+      class="search-box"
+      placeholder="Google'da Ara"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <div class="buttons">
+      <button type="submit">Google'da Ara</button>
+      <button type="button" onclick="alert('Kendimi Şanslı Hissediyorum!')">
+        Kendimi Şanslı Hissediyorum
+      </button>
+    </div>
+  </form>
+
+  <script>
+    document
+      .getElementById("custom-search-form")
+      .addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const input = document.getElementById("search-input").value.trim();
+
+        if (input === "1021") {
+          window.location.href =
+            "https://www.google.com/search?q=mustafa+kemal+att%C3%BCrk&oq=mustafa+kemal+att%C3%BCrk&gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBCDczMTNqMGo0qAIAsAIB&sourceid=chrome&ie=UTF-8#vhid=ImfeKdcFSKFi6M&vssid=_gwz5aM-KHrSIxc8P0NHw2QM_61";
+        } else if (input.length === 0) {
+          alert("Lütfen bir şey yazın.");
+        } else {
+          const query = encodeURIComponent(input);
+          window.location.href = "https://www.google.com/search?q=" + query;
+        }
+      });
+  </script>
+
+</body>
+</html>
+
+
